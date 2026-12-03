@@ -1,0 +1,268 @@
+{
+  "_readme": [
+    "Data of the Operations pages (Activity, P&L) of the CoinVertible Dashboard. Path: config.js -> operations.dataUrl.",
+    "sample: true = mock figures (orange 'Sample data' pill on the pages). The issuer dataset replaces this file, same shape, with sample: false.",
+    "Amounts in token units (activity, trading) or in the token's currency (pnl: EUR for EURCV, USD for USDCV). Rates as fractions (0.048 = 4.80%). Counts are integers.",
+    "Months as 'YYYY-MM', oldest first; the last month may carry mtd: true (month to date, drawn lighter). The pages show the months the file holds.",
+    "tokens.<SYM>.activity.monthly[]: buy, sell (tokens bought from / sold back to the issuer in the month), clientsAndOthers (tokens held by clients and others at the end of the month).",
+    "tokens.<SYM>.activity.breakdown[]: one category per card (label, group 'clients' | 'others', counterparties[] {name, value}). A category total = sum of its counterparties (negative values allowed).",
+    "tokens.<SYM>.trading.netFlows.ytd[] / .r12m[]: {name, value} net flows by counterparty, year to date and 12 rolling months. Total = sum of the list.",
+    "tokens.<SYM>.trading.instructionsByCounterparty[]: {name, ytd: {buy, sell}, r12m: {buy, sell}} number of trading instructions.",
+    "tokens.<SYM>.trading.instructionsMonthly[]: {month, buy, sell} number of trading instructions per month.",
+    "tokens.<SYM>.trading.objectives[]: {quarter, netFlows (YTD at the end of the quarter), objective (same unit, null = none yet)}.",
+    "tokens.<SYM>.pnl.kpis: pnlYtd, pnlProjectedYearEnd, pnlR12m (currency), roe (fraction, excluding loan interests, since 1 January).",
+    "tokens.<SYM>.pnl.monthly[]: {month, deposits, loans (nominal, end of month), depositRate, loanRate, profitFromClients (currency, in the month)}.",
+    "asOf (optional, 'YYYY-MM-DD') per section: date of the figures, shown once sample is false."
+  ],
+  "sample": true,
+  "note": "Sample data - no issuer dataset for these figures yet.",
+  "tokens": {
+    "EURCV": {
+      "activity": {
+        "asOf": "2026-11-19",
+        "monthly": [
+          {"month": "2025-11", "buy": 1412350, "sell": 3004120, "clientsAndOthers": 36472980},
+          {"month": "2025-12", "buy": 4021880, "sell": 182400, "clientsAndOthers": 40312460},
+          {"month": "2026-01", "buy": 3318900, "sell": 600140, "clientsAndOthers": 43031220},
+          {"month": "2026-02", "buy": 15842600, "sell": 7118450, "clientsAndOthers": 51755370},
+          {"month": "2026-03", "buy": 26854006, "sell": 679185, "clientsAndOthers": 77930191},
+          {"month": "2026-04", "buy": 14206300, "sell": 2481900, "clientsAndOthers": 89654591},
+          {"month": "2026-05", "buy": 9874200, "sell": 4760300, "clientsAndOthers": 94768491},
+          {"month": "2026-06", "buy": 27115400, "sell": 5802700, "clientsAndOthers": 116081191},
+          {"month": "2026-07", "buy": 19236800, "sell": 8514600, "clientsAndOthers": 126803391},
+          {"month": "2026-08", "buy": 61548200, "sell": 39412800, "clientsAndOthers": 148938791},
+          {"month": "2026-09", "buy": 31704500, "sell": 23688900, "clientsAndOthers": 156954391},
+          {"month": "2026-10", "buy": 3296400, "sell": 441200, "clientsAndOthers": 159809591},
+          {"month": "2026-11", "buy": 433491, "sell": 108300, "clientsAndOthers": 160134782, "mtd": true}
+        ],
+        "breakdown": [
+          {
+            "key": "netPlacement",
+            "label": "Net placement",
+            "group": "clients",
+            "counterparties": [
+              {"name": "DEBLOCK", "value": 107142300},
+              {"name": "FLOW TRADERS", "value": 15236800},
+              {"name": "KEYROCK FR SAS", "value": 11108400},
+              {"name": "BITPANDA GMBH", "value": 10496200},
+              {"name": "BULLISH EUROPE GMBH", "value": 4812600},
+              {"name": "COINHOUSE", "value": 1204500},
+              {"name": "EUWAX AG", "value": -812300},
+              {"name": "BITVAVO B.V.", "value": -1064218}
+            ]
+          },
+          {
+            "key": "lending",
+            "label": "Lending",
+            "group": "others",
+            "counterparties": [
+              {"name": "FLOWDESK EUROPE", "value": 9512000}
+            ]
+          },
+          {
+            "key": "invoicing",
+            "label": "Invoicing",
+            "group": "others",
+            "counterparties": [
+              {"name": "STEAKHOUSE FINANCIAL LIMITED", "value": 1804000},
+              {"name": "BITPANDA GMBH", "value": 352000},
+              {"name": "BITSTAMP EUROPE SA", "value": 248500},
+              {"name": "MEV CAPITAL UAB", "value": 221300},
+              {"name": "DEBLOCK", "value": 98700},
+              {"name": "BITVAVO B.V.", "value": -226000}
+            ]
+          }
+        ]
+      },
+      "trading": {
+        "asOf": "2026-11-19",
+        "netFlows": {
+          "ytd": [
+            {"name": "DEBLOCK", "value": 107104000},
+            {"name": "FLOW TRADERS", "value": 15218000},
+            {"name": "KEYROCK FR SAS", "value": 11092000},
+            {"name": "BITPANDA GMBH", "value": 5296000},
+            {"name": "COINHOUSE", "value": 2412000},
+            {"name": "EUWAX AG", "value": -9874000},
+            {"name": "FLOWDESK", "value": -13231000}
+          ],
+          "r12m": [
+            {"name": "DEBLOCK", "value": 107104000},
+            {"name": "FLOW TRADERS", "value": 15218000},
+            {"name": "KEYROCK FR SAS", "value": 11092000},
+            {"name": "BITPANDA GMBH", "value": 6913000},
+            {"name": "COINHOUSE", "value": 2436000},
+            {"name": "EUWAX AG", "value": -9412000},
+            {"name": "FLOWDESK", "value": -11261000}
+          ]
+        },
+        "instructionsByCounterparty": [
+          {"name": "COINHOUSE", "ytd": {"buy": 4620, "sell": 3440}, "r12m": {"buy": 4620, "sell": 3440}},
+          {"name": "DEBLOCK", "ytd": {"buy": 1112, "sell": 391}, "r12m": {"buy": 1116, "sell": 391}},
+          {"name": "EUWAX AG", "ytd": {"buy": 101, "sell": 31}, "r12m": {"buy": 101, "sell": 31}},
+          {"name": "FLOWDESK", "ytd": {"buy": 50, "sell": 39}, "r12m": {"buy": 52, "sell": 41}},
+          {"name": "BITPANDA GMBH", "ytd": {"buy": 22, "sell": 16}, "r12m": {"buy": 26, "sell": 18}}
+        ],
+        "instructionsMonthly": [
+          {"month": "2025-11", "buy": 6, "sell": 3},
+          {"month": "2025-12", "buy": 10, "sell": 4},
+          {"month": "2026-01", "buy": 6, "sell": 3},
+          {"month": "2026-02", "buy": 105, "sell": 11},
+          {"month": "2026-03", "buy": 253, "sell": 7},
+          {"month": "2026-04", "buy": 177, "sell": 25},
+          {"month": "2026-05", "buy": 72, "sell": 29},
+          {"month": "2026-06", "buy": 483, "sell": 358},
+          {"month": "2026-07", "buy": 778, "sell": 551},
+          {"month": "2026-08", "buy": 1749, "sell": 963},
+          {"month": "2026-09", "buy": 2149, "sell": 1860},
+          {"month": "2026-10", "buy": 119, "sell": 101},
+          {"month": "2026-11", "buy": 14, "sell": 9, "mtd": true}
+        ],
+        "objectives": [
+          {"quarter": "Q1", "netFlows": 37100000, "objective": null},
+          {"quarter": "Q2", "netFlows": 75400000, "objective": null},
+          {"quarter": "Q3", "netFlows": 115200000, "objective": null}
+        ]
+      },
+      "pnl": {
+        "asOf": "2026-09-12",
+        "kpis": {"pnlYtd": 1920000, "pnlProjectedYearEnd": 2600000, "pnlR12m": 2400000, "roe": 0.142},
+        "monthly": [
+          {"month": "2025-09", "deposits": 56900000, "loans": 7900000, "depositRate": 0.036, "loanRate": 0.0565, "profitFromClients": 147000},
+          {"month": "2025-10", "deposits": 57500000, "loans": 8100000, "depositRate": 0.0355, "loanRate": 0.056, "profitFromClients": 152000},
+          {"month": "2025-11", "deposits": 60200000, "loans": 8400000, "depositRate": 0.035, "loanRate": 0.0555, "profitFromClients": 161000},
+          {"month": "2025-12", "deposits": 66100000, "loans": 8900000, "depositRate": 0.034, "loanRate": 0.055, "profitFromClients": 170000},
+          {"month": "2026-01", "deposits": 68300000, "loans": 9300000, "depositRate": 0.0325, "loanRate": 0.054, "profitFromClients": 178000},
+          {"month": "2026-02", "deposits": 72900000, "loans": 9700000, "depositRate": 0.031, "loanRate": 0.053, "profitFromClients": 186000},
+          {"month": "2026-03", "deposits": 77800000, "loans": 10400000, "depositRate": 0.03, "loanRate": 0.052, "profitFromClients": 199000},
+          {"month": "2026-04", "deposits": 81800000, "loans": 10500000, "depositRate": 0.029, "loanRate": 0.051, "profitFromClients": 207000},
+          {"month": "2026-05", "deposits": 85400000, "loans": 11300000, "depositRate": 0.0275, "loanRate": 0.05, "profitFromClients": 216000},
+          {"month": "2026-06", "deposits": 88900000, "loans": 11800000, "depositRate": 0.0265, "loanRate": 0.0495, "profitFromClients": 224000},
+          {"month": "2026-07", "deposits": 91700000, "loans": 12100000, "depositRate": 0.025, "loanRate": 0.049, "profitFromClients": 231000},
+          {"month": "2026-08", "deposits": 93200000, "loans": 12300000, "depositRate": 0.024, "loanRate": 0.0485, "profitFromClients": 236000},
+          {"month": "2026-09", "deposits": 93800000, "loans": 12400000, "depositRate": 0.0235, "loanRate": 0.048, "profitFromClients": 78000, "mtd": true}
+        ]
+      }
+    },
+    "USDCV": {
+      "activity": {
+        "asOf": "2026-11-19",
+        "monthly": [
+          {"month": "2025-11", "buy": 820400, "sell": 351200, "clientsAndOthers": 10269200},
+          {"month": "2025-12", "buy": 1650200, "sell": 402800, "clientsAndOthers": 11516600},
+          {"month": "2026-01", "buy": 2104800, "sell": 948500, "clientsAndOthers": 12672900},
+          {"month": "2026-02", "buy": 4352600, "sell": 1803400, "clientsAndOthers": 15222100},
+          {"month": "2026-03", "buy": 6198300, "sell": 601900, "clientsAndOthers": 20818500},
+          {"month": "2026-04", "buy": 3904100, "sell": 1198600, "clientsAndOthers": 23524000},
+          {"month": "2026-05", "buy": 2751900, "sell": 1552300, "clientsAndOthers": 24723600},
+          {"month": "2026-06", "buy": 7402300, "sell": 2101700, "clientsAndOthers": 30024200},
+          {"month": "2026-07", "buy": 5103800, "sell": 2896400, "clientsAndOthers": 32231600},
+          {"month": "2026-08", "buy": 14806200, "sell": 9204100, "clientsAndOthers": 37833700},
+          {"month": "2026-09", "buy": 9598700, "sell": 6398200, "clientsAndOthers": 41034200},
+          {"month": "2026-10", "buy": 1452600, "sell": 301500, "clientsAndOthers": 42185300},
+          {"month": "2026-11", "buy": 211300, "sell": 52400, "clientsAndOthers": 42344200, "mtd": true}
+        ],
+        "breakdown": [
+          {
+            "key": "netPlacement",
+            "label": "Net placement",
+            "group": "clients",
+            "counterparties": [
+              {"name": "FLOW TRADERS", "value": 16808500},
+              {"name": "KEYROCK FR SAS", "value": 8910600},
+              {"name": "BULLISH EUROPE GMBH", "value": 6885400},
+              {"name": "DEBLOCK", "value": 4860300},
+              {"name": "BITSTAMP EUROPE SA", "value": 3645200},
+              {"name": "COINHOUSE", "value": -607500}
+            ]
+          },
+          {
+            "key": "lending",
+            "label": "Lending",
+            "group": "others",
+            "counterparties": [
+              {"name": "FLOWDESK EUROPE", "value": 1250000}
+            ]
+          },
+          {
+            "key": "invoicing",
+            "label": "Invoicing",
+            "group": "others",
+            "counterparties": [
+              {"name": "STEAKHOUSE FINANCIAL LIMITED", "value": 418000},
+              {"name": "BITSTAMP EUROPE SA", "value": 112500},
+              {"name": "MEV CAPITAL UAB", "value": 61200}
+            ]
+          }
+        ]
+      },
+      "trading": {
+        "asOf": "2026-11-19",
+        "netFlows": {
+          "ytd": [
+            {"name": "FLOW TRADERS", "value": 12600000},
+            {"name": "KEYROCK FR SAS", "value": 7900000},
+            {"name": "BULLISH EUROPE GMBH", "value": 4400000},
+            {"name": "DEBLOCK", "value": 2100000},
+            {"name": "BITSTAMP EUROPE SA", "value": 1300000},
+            {"name": "FLOWDESK", "value": -900000}
+          ],
+          "r12m": [
+            {"name": "FLOW TRADERS", "value": 12900000},
+            {"name": "KEYROCK FR SAS", "value": 8100000},
+            {"name": "BULLISH EUROPE GMBH", "value": 4600000},
+            {"name": "DEBLOCK", "value": 2300000},
+            {"name": "BITSTAMP EUROPE SA", "value": 1300000},
+            {"name": "FLOWDESK", "value": -700000}
+          ]
+        },
+        "instructionsByCounterparty": [
+          {"name": "BULLISH EUROPE GMBH", "ytd": {"buy": 520, "sell": 410}, "r12m": {"buy": 520, "sell": 410}},
+          {"name": "COINHOUSE", "ytd": {"buy": 340, "sell": 260}, "r12m": {"buy": 340, "sell": 260}},
+          {"name": "DEBLOCK", "ytd": {"buy": 160, "sell": 110}, "r12m": {"buy": 163, "sell": 110}},
+          {"name": "FLOWDESK", "ytd": {"buy": 52, "sell": 38}, "r12m": {"buy": 53, "sell": 39}},
+          {"name": "BITPANDA GMBH", "ytd": {"buy": 35, "sell": 16}, "r12m": {"buy": 35, "sell": 16}}
+        ],
+        "instructionsMonthly": [
+          {"month": "2025-11", "buy": 2, "sell": 1},
+          {"month": "2025-12", "buy": 4, "sell": 1},
+          {"month": "2026-01", "buy": 3, "sell": 2},
+          {"month": "2026-02", "buy": 21, "sell": 6},
+          {"month": "2026-03", "buy": 48, "sell": 9},
+          {"month": "2026-04", "buy": 36, "sell": 11},
+          {"month": "2026-05", "buy": 19, "sell": 12},
+          {"month": "2026-06", "buy": 95, "sell": 70},
+          {"month": "2026-07", "buy": 140, "sell": 104},
+          {"month": "2026-08", "buy": 310, "sell": 240},
+          {"month": "2026-09", "buy": 402, "sell": 355},
+          {"month": "2026-10", "buy": 28, "sell": 22},
+          {"month": "2026-11", "buy": 5, "sell": 3, "mtd": true}
+        ],
+        "objectives": [
+          {"quarter": "Q1", "netFlows": 6800000, "objective": null},
+          {"quarter": "Q2", "netFlows": 14900000, "objective": null},
+          {"quarter": "Q3", "netFlows": 25600000, "objective": null}
+        ]
+      },
+      "pnl": {
+        "asOf": "2026-09-12",
+        "kpis": {"pnlYtd": 540000, "pnlProjectedYearEnd": 760000, "pnlR12m": 640000, "roe": 0.118},
+        "monthly": [
+          {"month": "2025-09", "deposits": 12100000, "loans": 1800000, "depositRate": 0.042, "loanRate": 0.061, "profitFromClients": 38000},
+          {"month": "2025-10", "deposits": 12600000, "loans": 1900000, "depositRate": 0.0415, "loanRate": 0.0605, "profitFromClients": 40000},
+          {"month": "2025-11", "deposits": 13400000, "loans": 2000000, "depositRate": 0.041, "loanRate": 0.06, "profitFromClients": 42000},
+          {"month": "2025-12", "deposits": 14200000, "loans": 2100000, "depositRate": 0.04, "loanRate": 0.0595, "profitFromClients": 44000},
+          {"month": "2026-01", "deposits": 15000000, "loans": 2300000, "depositRate": 0.039, "loanRate": 0.059, "profitFromClients": 46000},
+          {"month": "2026-02", "deposits": 15900000, "loans": 2400000, "depositRate": 0.038, "loanRate": 0.058, "profitFromClients": 48000},
+          {"month": "2026-03", "deposits": 16800000, "loans": 2600000, "depositRate": 0.0365, "loanRate": 0.057, "profitFromClients": 51000},
+          {"month": "2026-04", "deposits": 17900000, "loans": 2700000, "depositRate": 0.0355, "loanRate": 0.0565, "profitFromClients": 53000},
+          {"month": "2026-05", "deposits": 19000000, "loans": 2900000, "depositRate": 0.034, "loanRate": 0.0555, "profitFromClients": 56000},
+          {"month": "2026-06", "deposits": 20200000, "loans": 3000000, "depositRate": 0.033, "loanRate": 0.055, "profitFromClients": 58000},
+          {"month": "2026-07", "deposits": 21600000, "loans": 3200000, "depositRate": 0.032, "loanRate": 0.0545, "profitFromClients": 61000},
+          {"month": "2026-08", "deposits": 22900000, "loans": 3300000, "depositRate": 0.031, "loanRate": 0.054, "profitFromClients": 63000},
+          {"month": "2026-09", "deposits": 23800000, "loans": 3400000, "depositRate": 0.03, "loanRate": 0.0535, "profitFromClients": 21000, "mtd": true}
+        ]
+      }
+    }
+  }
+}
