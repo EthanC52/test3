@@ -1,0 +1,34 @@
+Analyse les borrowers EURCV sur Morpho (Ethereum) à la date d'aujourd'hui et livre-moi un Excel.
+
+OBJECTIF
+Prends tous les markets Morpho Blue dont l'actif prêté est l'EURCV et qui ont plus de 500k EURCV fournis. Pour chaque borrower, analyse son activité on-chain et dis-moi ce qu'il fait des EURCV empruntés. Sois sérieux, approfondi, et cite tes sources (adresses, hash de tx). Réponds en français.
+Si je joins un Excel précédent, compare avec lui et garde ses onglets.
+
+ADRESSES
+- Morpho Blue : 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb
+- EURCV (18 décimales) : 0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2
+
+MÉTHODE
+1. Fixe un bloc de snapshot. Priorité aux données on-chain (RPC) ; l'API Morpho peut aider si elle est accessible.
+2. Markets et positions : événements CreateMarket, market(), position(), prix de l'oracle, taux de l'IRM. Health factor = collatéral x prix oracle x LLTV / dette. La somme des positions doit retomber sur la dette de chaque market.
+3. Flux : pour chaque wallet, suis les EURCV dépensés depuis son PREMIER borrow EURCV, sans limiter le nombre de tx. Ne compte pas le remboursement de sa propre dette EURCV comme un usage. Suis les transferts à des tiers sur plusieurs sauts, jusqu'à 30 jours.
+4. Suis aussi l'EURC et les dollars achetés avec l'EURCV : remboursement de dette, exchange, prêt, bridge, etc.
+5. Classe chaque wallet par usage principal : recyclage en vault EURCV, refinancement de dettes hors EURCV, refinancement entre markets EURCV, off-ramp EUR, boucle RWA (mGLOeuro), boucle fonds monétaires (EUTBL), swap vers USD, BTC/ETH ou EURC, produits de rendement USD, carry, prêt à un dealer, bridge/tiers, non résolu.
+6. Relis à la main, tx par tx, les 40 plus gros borrowers (environ 96% de la dette au 30/12/2026).
+7. Pour comparer avec une date passée, recalcule cette date avec la même méthode.
+
+PIÈGES À ÉVITER
+- EURC envoyé à Aave : vérifie l'événement. Repay = remboursement de dette, Supply = prêt.
+- Un wallet qui solde sa dette peut l'avoir migrée vers une autre adresse ou un autre market.
+- Un envoi à un dealer n'est pas forcément un off-ramp : cherche des versements réguliers en retour.
+- Les flux cumulés dépassent la dette, car l'argent recyclé compte à chaque passage.
+- Sépare ce qui est prouvé de ce qui est déduit. N'identifie aucune personne physique.
+
+LIVRABLE : UN FICHIER .XLSX
+Onglets : Synthèse (chiffres clés, messages, graphiques), Comparaison avec la date précédente, Borrowers (tous), Fiches wallets (40), Cas clés, Usages, Top 25, Évolution, Health factor, Départs, Liquidations, Aval des ventes (destination de l'EURC et des dollars), Dépôts exchanges, Markets, Positions, Contreparties, Sources & méthode.
+Formules Excel plutôt que valeurs figées, graphiques natifs, liens Etherscan, zéro erreur de formule. Vérifie les totaux et le rendu avant de livrer.
+Termine par un résumé court : ce qui ressort, ce qui a changé, les limites.
+
+RÉFÉRENCE AU 30/12/2026 (bloc 26 743 000)
+9 markets, 196 borrowers, 235 positions, 41,85M EURCV de dette.
+Au 02/11/2026 (bloc 26 328 090) : 10 markets, 188 borrowers, 234 positions, 41,09M.
